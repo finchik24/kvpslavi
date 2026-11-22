@@ -193,6 +193,12 @@ img{{max-width:100%}}
 .sec-header{{flex-wrap:wrap;gap:12px}}
 {chr(10).join(mob)}
 .sec-footer{{flex-direction:column;align-items:flex-start;gap:12px}}
+.sec-header{{padding:16px 20px 0 20px;gap:14px}}
+.sec-header > a{{padding:12px 18px;font-size:14px}}
+.sec-hero{{padding:32px 20px 24px 20px;gap:24px}}
+.sec-hero > div:first-child{{gap:8px;flex-wrap:wrap}}
+.sec-hero > div:first-child > div{{white-space:nowrap;font-size:12px;padding:7px 12px}}
+.sec-hero h1{{font-size:38px;line-height:1.02}}
 }}
 @media (max-width: 480px){{
 .tile{{height:84px}}

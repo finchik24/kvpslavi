@@ -177,6 +177,8 @@ def convert(name, path):
             r.append("flex-direction: column; align-items: flex-start")
         if "text-align: right" in css: r.append("text-align: left")
         if "justify-content: space-between; align-items: baseline" in css: r.append("flex-wrap: wrap; gap: 8px")
+        if "display: inline-flex" in css and "border-radius: 999px" in css and "font-size: 13px" in css: r.append("white-space: nowrap; font-size: 12px; padding: 7px 12px")
+        if css.startswith("display: flex; align-items: center; gap: 12px"): r.append("flex-wrap: wrap; gap: 8px")
         if r: mob.append(f".{c}{{{'; '.join(r)}}}")
     title, desc = META[name]
     css = f"""
@@ -194,7 +196,9 @@ img{{max-width:100%}}
 {chr(10).join(mob)}
 .sec-footer{{flex-direction:column;align-items:flex-start;gap:12px}}
 .sec-header{{padding:16px 20px 0 20px;gap:14px}}
-.sec-header > a{{padding:12px 18px;font-size:14px}}
+.sec-header a{{padding:12px 18px;font-size:14px;width:100%;justify-content:center;white-space:nowrap}}
+.sec-header > div:last-child{{width:100%}}
+.sec-header > div:last-child > div{{display:none}}
 .sec-hero{{padding:32px 20px 24px 20px;gap:24px}}
 .sec-hero > div:first-child{{gap:8px;flex-wrap:wrap}}
 .sec-hero > div:first-child > div{{white-space:nowrap;font-size:12px;padding:7px 12px}}

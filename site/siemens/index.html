@@ -146,8 +146,12 @@ img{max-width:100%}
 @media (max-width: 900px){
 .sec-header{flex-wrap:wrap;gap:12px}
 .s1{padding: 20px 20px 0 64px}
+.s8{flex-wrap: wrap; gap: 8px}
+.s9{white-space: nowrap; font-size: 12px; padding: 7px 12px}
 .s12{grid-template-columns: 1fr; padding: 56px 20px 40px 20px}
 .s13{grid-column: span 1}
+.s14{white-space: nowrap; font-size: 12px; padding: 7px 12px}
+.s15{white-space: nowrap; font-size: 12px; padding: 7px 12px}
 .s17{font-size: 40px}
 .s20{flex-wrap: wrap}
 .s23{grid-column: span 1}
@@ -169,6 +173,7 @@ img{max-width:100%}
 .s47{grid-column: span 1}
 .s50{margin: 0 20px; padding: 32px 20px}
 .s51{grid-column: span 1}
+.s52{white-space: nowrap; font-size: 12px; padding: 7px 12px}
 .s53{font-size: 34px}
 .s55{grid-column: span 1}
 .s56{grid-template-columns: repeat(2, minmax(0, 1fr))}
@@ -192,7 +197,9 @@ img{max-width:100%}
 .s116{padding: 32px 20px 40px 20px}
 .sec-footer{flex-direction:column;align-items:flex-start;gap:12px}
 .sec-header{padding:16px 20px 0 20px;gap:14px}
-.sec-header > a{padding:12px 18px;font-size:14px}
+.sec-header a{padding:12px 18px;font-size:14px;width:100%;justify-content:center;white-space:nowrap}
+.sec-header > div:last-child{width:100%}
+.sec-header > div:last-child > div{display:none}
 .sec-hero{padding:32px 20px 24px 20px;gap:24px}
 .sec-hero > div:first-child{gap:8px;flex-wrap:wrap}
 .sec-hero > div:first-child > div{white-space:nowrap;font-size:12px;padding:7px 12px}

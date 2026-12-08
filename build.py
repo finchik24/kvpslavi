@@ -15,7 +15,9 @@ IMG = {
     "6970534ab09aa490bc25560e8d3664f1": ("tym-chodba.jpg", "tym-chodba.jpg"),
     "41eabe9016be61cd1ca36540192b8213": ("drabek2.png", "tomas-drabek.png"),
     "55082e21534cc7fe7edd9a09c5c4989a": ("partners.png", "partner-partners.png"),
+    "400a7ac27dfc5830618d5d22dc90d677": ("znacka-spot.jpg", "znacka-spot.jpg"),
 }
+VIDEO_BLOB = "a891df5f0e20e4dd31884cca2b491247"
 META = {
     "Main": ("kvpslavi.cz – 35 let Klubu vozíčkářů Petýrkova",
              "Klub vozíčkářů Petýrkova slaví 35 let. Hledáme 10 firem, které s námi oslaví jubilejní rok a podpoří osobní asistenci v Praze 11."),
@@ -90,6 +92,7 @@ def convert(name, path):
         body = body.replace("{{" + k + "}}", v)
     for blob, (_, dst) in IMG.items():
         body = body.replace(f"/_blob/{blob}", f"/img/{dst}")
+    body = body.replace(f"/_blob/{VIDEO_BLOB}", "/video/znacka-spot.mp4")
     # loops
     if name == "Main":
         body = body.replace("{{joined}}", "3")

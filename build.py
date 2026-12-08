@@ -2,7 +2,7 @@
 """Convert the three Design artboards into a static, responsive site in ./site."""
 import re, os, shutil, html, hashlib
 
-SRC = {"Main": "index.html", "MEI": "mei/index.html", "Siemens": "siemens/index.html"}
+SRC = {"Main": "index.html", "MEI": "mei/index.html", "Siemens": "siemens/index.html", "Partners": "partners/index.html"}
 COLORS = {"green": "#5B8130", "yellow": "#FFC000", "orange": "#FF9D4C"}
 IMG = {
     "1bfb746e4ecd7b28120c0253edb2a6c0": ("kvp-logo-dum.png", "kvp-logo.png"),
@@ -14,6 +14,7 @@ IMG = {
     "5271545ebb21913aac081bac3e896eae": ("corridor.jpg", "asistence-zvedak.jpg"),
     "6970534ab09aa490bc25560e8d3664f1": ("tym-chodba.jpg", "tym-chodba.jpg"),
     "41eabe9016be61cd1ca36540192b8213": ("drabek2.png", "tomas-drabek.png"),
+    "55082e21534cc7fe7edd9a09c5c4989a": ("partners.png", "partner-partners.png"),
 }
 META = {
     "Main": ("kvpslavi.cz – 35 let Klubu vozíčkářů Petýrkova",
@@ -22,6 +23,8 @@ META = {
             "Osobní pozvánka pro MEI Property Services: staňte se partnerem oslavy 35 let Klubu vozíčkářů Petýrkova."),
     "Siemens": ("Pozvánka pro Siemens – 35 let KVP",
                 "Osobní pozvánka pro Siemens: staňte se partnerem oslavy 35 let Klubu vozíčkářů Petýrkova."),
+    "Partners": ("Pozvánka pro Partners – 35 let KVP",
+                 "Osobní pozvánka pro Partners: staňte se partnerem oslavy 35 let Klubu vozíčkářů Petýrkova."),
 }
 
 OUT = "site"
@@ -55,6 +58,8 @@ def slots_sub(names, mei_label):
         elif mei:
             fill, border, bs, lc, sc = COLORS["yellow"], COLORS["yellow"], "solid", "#141414", "#3B3200"
             label, sub = mei_label, "rezervováno pro vás"
+            if mei_label == "Partners":
+                label = '<img src="/img/partner-partners.png" alt="Partners" style="height: 44px; width: auto; display: block">'
         else:
             fill, border, bs, lc, sc = "transparent", "#8CAE63", "dashed", "#DCE8CC", "#B5C99A"
             label, sub = "Volné místo", f"#{i+1}"
@@ -80,6 +85,7 @@ def convert(name, path):
     s = open(f"{name}.dc.html", encoding="utf-8").read()
     body = s[s.index("<x-dc>") + 6 : s.index("</x-dc>")]
     body = re.sub(r"<helmet>.*?</helmet>", "", body, flags=re.S)
+    body = re.sub(r"<sc-if[^>]*>|</sc-if>", "", body)
     for k, v in COLORS.items():
         body = body.replace("{{" + k + "}}", v)
     for blob, (_, dst) in IMG.items():
@@ -89,7 +95,7 @@ def convert(name, path):
         body = body.replace("{{joined}}", "3")
         body = re.sub(r"<sc-for.*?</sc-for>", slots_main(), body, flags=re.S)
     else:
-        mei_label = "MEI Property Services" if name == "MEI" else "Siemens"
+        mei_label = {"MEI": "MEI Property Services", "Siemens": "Siemens", "Partners": "Partners"}[name]
         body = re.sub(r"<sc-for.*?</sc-for>",
                       slots_sub(["PRE", "Westfield Chodov", "Rozsviťme Česko"], mei_label), body, flags=re.S)
     assert "{{" not in body, re.findall(r"{{[^}]+}}", body)[:5]

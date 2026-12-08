@@ -34,6 +34,8 @@ shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(f"{OUT}/img", exist_ok=True)
 for blob, (src, dst) in IMG.items():
     shutil.copy(f"/mnt/user-data/outputs/img/{src}", f"{OUT}/img/{dst}")
+os.makedirs(f"{OUT}/video", exist_ok=True)
+shutil.copy("/mnt/user-data/outputs/img/znacka-spot.mp4", f"{OUT}/video/znacka-spot.mp4")
 
 # ---------- static expansion of the template loops ----------
 def slots_main(joined=3, negotiating=1):
